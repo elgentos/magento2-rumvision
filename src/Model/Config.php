@@ -73,6 +73,24 @@ class Config implements ConfigurationInterface
         );
     }
 
+    public function getUrlPrecheck(?int $storeId = null): string
+    {
+        return (string)$this->config->getValue(
+            self::CONFIG_RUMVISION_URL_PRECHECK,
+            ScopeInterface::SCOPE_STORE,
+            $this->getStoreId($storeId)
+        );
+    }
+
+    public function getSkipPrecheckOn(?int $storeId = null): string
+    {
+        return (string)$this->config->getValue(
+            self::CONFIG_RUMVISION_SKIP_PRECHECK_ON,
+            ScopeInterface::SCOPE_STORE,
+            $this->getStoreId($storeId)
+        );
+    }
+
     public function getStoreId(?int $storeId = null) :int
     {
         return (int)$this->storeManager

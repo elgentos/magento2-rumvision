@@ -52,6 +52,22 @@
                         <field id="enabled">1</field>
                     </depends>
                 </field>
+                <field id="url_precheck" translate="label comment" type="select" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>URL Pre-check</label>
+                    <source_model>Elgentos\Rumvision\Model\Config\Source\UrlPrecheck</source_model>
+                    <comment>Skipping the pre-check loads RUMvision regardless of its page-type URL rules and avoids eval in the snippet.</comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="skip_precheck_on" translate="label comment" type="textarea" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Skip Pre-check On</label>
+                    <comment>Enter one full action name per line, for example checkout_index_index.</comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                        <field id="url_precheck">selected</field>
+                    </depends>
+                </field>
             </group>
         </section>
     </system>

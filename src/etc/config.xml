@@ -8,6 +8,8 @@
                 <trackingId />
                 <hostname />
                 <sampling_rate>100</sampling_rate>
+                <url_precheck>enabled</url_precheck>
+                <skip_precheck_on>checkout_index_index</skip_precheck_on>
                 <excluded_bot_patterns>bot
 crawl
 spider

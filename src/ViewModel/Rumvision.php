@@ -7,12 +7,15 @@
 namespace Elgentos\Rumvision\ViewModel;
 
 use Elgentos\Rumvision\Api\ConfigurationInterface;
+use Elgentos\Rumvision\Model\Config\Source\UrlPrecheck;
+use Magento\Framework\App\Request\Http;
 use Magento\Framework\View\Element\Block\ArgumentInterface;
 
 class Rumvision implements ArgumentInterface
 {
     public function __construct(
-        private ConfigurationInterface $configuration
+        private ConfigurationInterface $configuration,
+        private Http $request
     ) {}
 
     public function shouldIncludeScript(): bool
@@ -51,5 +54,20 @@ class Rumvision implements ArgumentInterface
         }
 
         return array_filter(array_map('trim', explode("\n", $patterns)));
+    }
+
+    public function shouldIncludeUrlPrecheck(): bool
+    {
+        $mode = $this->configuration->getUrlPrecheck();
+        if ($mode === UrlPrecheck::DISABLED) {
+            return false;
+        }
+
+        if ($mode === UrlPrecheck::SELECTED) {
+            $actions = array_filter(array_map('trim', preg_split('/\R/', $this->configuration->getSkipPrecheckOn())));
+            return !in_array($this->request->getFullActionName(), $actions, true);
+        }
+
+        return true;
     }
 }
