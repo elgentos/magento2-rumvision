@@ -20,14 +20,22 @@ if (! $viewModel->shouldIncludeScript()) {
 $trackingId = $escaper->escapeJs($viewModel->getTrackingId());
 $hostName = $escaper->escapeJs($viewModel->getHostName());
 
+// eval() needs 'unsafe-eval' in the CSP, so the pre-check is only rendered when configured.
+$precheck = '';
+if ($viewModel->shouldRunPrecheck()) {
+    $precheck = ltrim(<<<'JS'
+            if ( s.urls && s.regex && ( s.page = eval('('+s.regex+')')( s.urls, vi.location.pathname ) ) && !s.page.type ) {
+                return sessionStorage.setItem('rumv', JSON.stringify( s ) );
+            }
+    JS);
+}
+
 $script = <<<JS
 if (!window.__rumvisionSkip) {
     window.rumv = window.rumv || function() { (window.rumv.q = window.rumv.q || []).push(arguments) };
     (function(rum, vi,si,on) {
         var s = JSON.parse( sessionStorage.getItem('rumv') || '{"pageviews":0}' ); s.pageviews++;
-        if ( s.urls && s.regex && ( s.page = eval('('+s.regex+')')( s.urls, vi.location.pathname ) ) && !s.page.type ) {
-            return sessionStorage.setItem('rumv', JSON.stringify( s ) );
-        }
+        {$precheck}
 
         vi.rumv.storage = s;
         var head = si.querySelector('head'), js = si.createElement('script');

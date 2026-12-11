@@ -73,6 +73,28 @@ class Config implements ConfigurationInterface
         );
     }
 
+    public function getPrecheckMode(?int $storeId = null): string
+    {
+        $mode = (string)$this->config->getValue(
+            self::CONFIG_RUMVISION_PRECHECK_MODE,
+            ScopeInterface::SCOPE_STORE,
+            $this->getStoreId($storeId)
+        );
+
+        $knownModes = [self::PRECHECK_MODE_ENABLED, self::PRECHECK_MODE_DISABLED, self::PRECHECK_MODE_SKIP_ACTIONS];
+
+        return \in_array($mode, $knownModes, true) ? $mode : self::PRECHECK_MODE_ENABLED;
+    }
+
+    public function getPrecheckSkipActions(?int $storeId = null): string
+    {
+        return (string)$this->config->getValue(
+            self::CONFIG_RUMVISION_PRECHECK_SKIP_ACTIONS,
+            ScopeInterface::SCOPE_STORE,
+            $this->getStoreId($storeId)
+        );
+    }
+
     public function getStoreId(?int $storeId = null) :int
     {
         return (int)$this->storeManager

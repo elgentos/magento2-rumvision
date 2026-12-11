@@ -24,6 +24,8 @@ pagespeed
 gtmetrix
 facebookexternalhit
 meta-externalagent</excluded_bot_patterns>
+                <precheck_mode>enabled</precheck_mode>
+                <precheck_skip_actions>checkout_index_index</precheck_skip_actions>
             </general>
         </elgentos_rumvision>
     </default>
