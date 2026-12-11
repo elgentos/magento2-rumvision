@@ -47,6 +47,20 @@ Set this in the backend of magento:
 
 ![image](https://user-images.githubusercontent.com/5089604/222476330-62a2d3df-b91c-4311-946a-0fb2137b778c.png)
 
+### URL pre-check and Content Security Policy
+
+The inline script contains a pre-check that skips loading RUMvision on pages that match none of your RUMvision templates. That check uses `eval()`, so it needs `'unsafe-eval'` in your Content Security Policy (see the [RUMvision docs](https://www.rumvision.com/help-center/monitoring/getting-started/install-the-snippet/#content-security)).
+
+Configure it at `Stores > Configuration > Elgentos > RUMvision > General > URL Pre-check`:
+
+| Option | Behaviour | When to use |
+|---|---|---|
+| Enabled on all pages (default) | The pre-check runs everywhere, as before | No strict CSP |
+| Disabled (no eval) | The pre-check is left out of the output; RUMvision always loads | RUMvision tracks all pages, or the whole site runs a strict CSP |
+| Enabled, except on selected pages | The pre-check is left out on the full action names in *Skip Pre-check On* (default `checkout_index_index`) | A strict CSP on specific pages only, such as the checkout |
+
+The decision is made server-side per full action name, so it also works with store codes in the URL and custom checkout URLs. Flush the full page cache after changing it.
+
 Output will be this script in the `before.body.end` container.
 
 ![image](https://user-images.githubusercontent.com/5089604/222476703-417395cc-4bd6-4025-b3ef-98ee10019130.png)

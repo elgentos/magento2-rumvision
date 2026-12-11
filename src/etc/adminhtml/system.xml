@@ -52,6 +52,23 @@
                         <field id="enabled">1</field>
                     </depends>
                 </field>
+                <field id="precheck_mode" translate="label tooltip comment" type="select" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>URL Pre-check</label>
+                    <source_model>Elgentos\Rumvision\Model\Config\Source\PrecheckMode</source_model>
+                    <tooltip>The pre-check skips loading RUMvision on pages that match no template in RUMvision. It uses eval(), which requires 'unsafe-eval' in the Content Security Policy.</tooltip>
+                    <comment>Disable it when RUMvision tracks all pages, or skip it on pages with a strict CSP such as the checkout.</comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="precheck_skip_actions" translate="label comment" type="textarea" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Skip Pre-check On</label>
+                    <comment>One full action name per line, e.g. checkout_index_index.</comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                        <field id="precheck_mode">skip_actions</field>
+                    </depends>
+                </field>
             </group>
         </section>
     </system>
