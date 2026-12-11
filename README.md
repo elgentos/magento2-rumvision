@@ -43,6 +43,20 @@ Next is to set the correct database settings for the module. From RUMvision you 
 - Set the Tracking ID
 - Set the hostname
 
+### URL pre-check and CSP
+
+Under `Stores > Configuration > Elgentos > RUMvision > General`, **URL Pre-check** controls the snippet's
+URL-based page-type check:
+
+- **Enabled on all pages** (default) retains the existing behavior and requires `unsafe-eval` in the CSP.
+- **Disabled (no eval)** omits the pre-check on every page, so RUMvision loads regardless of its page-type URL rules.
+- **Enabled, except on selected pages** omits the pre-check only for the full action names in **Skip Pre-check On**,
+  one per line. The default is `checkout_index_index`. Other pages retain the existing check.
+
+On pages where the pre-check is omitted, the snippet contains no `eval()` and does not require `unsafe-eval`.
+RUMvision will load on those pages even if its URL rules would otherwise exclude them. Other CSP requirements for
+the snippet and its external resources still apply; see [RUMvision's CSP documentation](https://www.rumvision.com/help-center/monitoring/getting-started/install-the-snippet/#content-security).
+
 Set this in the backend of magento:
 
 ![image](https://user-images.githubusercontent.com/5089604/222476330-62a2d3df-b91c-4311-946a-0fb2137b778c.png)
